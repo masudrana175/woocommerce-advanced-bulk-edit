@@ -99,7 +99,7 @@ class W3ExAdvBulkEditView{
 				$cat->category_id     = $val->term_taxonomy_id;
 				if($this->iswpml)
 				{
-				   if(ICL_LANGUAGE_CODE != 'all')
+				   if(wcabe_wpml_current_language() !== 'all')
 				   {
 				   	   $id = self::lang_category_id($cat->category_id,$name);
 					   if($id === NULL || $id != $cat->category_id)
@@ -119,7 +119,7 @@ class W3ExAdvBulkEditView{
 			$value->id      = $val->term_taxonomy_id;
 			if($this->iswpml)
 			{
-			   if(ICL_LANGUAGE_CODE != 'all')
+			   if(wcabe_wpml_current_language() !== 'all')
 			   {
 			   	   $id = self::lang_category_id($val->term_taxonomy_id,$attrprefix.$name);
 				   if($id === NULL || $id != $val->term_taxonomy_id)
@@ -523,9 +523,9 @@ class W3ExAdvBulkEditView{
 			if($version > 2.6)
 				$this->isversion3 = true;
 		}
-		if(function_exists('icl_object_id') || has_filter('wpml_object_id'))
+		if(wcabe_is_wpml_active())
 		{
-			if(ICL_LANGUAGE_CODE != 'all')
+			if(wcabe_wpml_current_language() !== 'all')
 			{
 				$this->iswpml = true;
 			}
@@ -575,9 +575,9 @@ class W3ExAdvBulkEditView{
 			echo PHP_EOL;
 			echo 'W3Ex._isrtlenabled = true;';
 		}
-		if(function_exists('icl_object_id') || has_filter('wpml_object_id'))
+		if(wcabe_is_wpml_active())
 		{
-			if(ICL_LANGUAGE_CODE != 'all')
+			if(wcabe_wpml_current_language() !== 'all')
 			{
 				echo PHP_EOL;
 				echo 'W3Ex._iswpmlenabled = 1;';
@@ -1194,7 +1194,7 @@ class W3ExAdvBulkEditView{
 									   if(!property_exists($tag,'name')) continue;
 									   if($this->iswpml)
 										{
-										   if(ICL_LANGUAGE_CODE !== 'all')
+										   if(wcabe_wpml_current_language() !== 'all')
 										   {
 										   	   $id = self::lang_category_id($tag->term_taxonomy_id,'product_tag');
 											   if($id === NULL || $id != $tag->term_taxonomy_id)
@@ -2395,7 +2395,7 @@ class W3ExAdvBulkEditView{
 									   if(!property_exists($tag,'name')) continue;
 									   if($this->iswpml)
 										{
-										   if(ICL_LANGUAGE_CODE !== 'all')
+										   if(wcabe_wpml_current_language() !== 'all')
 										   {
 										   	   $id = self::lang_category_id($tag->term_taxonomy_id,'product_tag');
 											   if($id === NULL || $id != $tag->term_taxonomy_id)

@@ -5,22 +5,33 @@ Plugin URI: https://wpmelon.com
 Description: Edit your products both individually or in bulk.
 Author: George Iron
 Author URI: https://codecanyon.net/user/georgeiron/portfolio
-Version: 5.0.1
+Version: 5.0.2
+Requires at least: 5.6
+Requires PHP: 7.4
 Text Domain: woocommerce-advbulkedit
 WC requires at least: 2.2
-WC tested up to: 5.4.1
+WC tested up to: 9.4
+Tested up to: 6.7
 */
 
 defined( 'ABSPATH' ) || die( 'No direct script access allowed!' );
 
 define('WCABE_PLUGIN_PATH', plugin_dir_path(__FILE__));
-define('WCABE_VERSION', '5.0.1');
+define('WCABE_VERSION', '5.0.2');
+
+add_action( 'before_woocommerce_init', function() {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'product_block_editor', __FILE__, true );
+	}
+} );
 
 require_once WCABE_PLUGIN_PATH . 'includes/notices/rate.php';
 require_once WCABE_PLUGIN_PATH . 'includes/notices/getting-started.php';
 require_once WCABE_PLUGIN_PATH . 'includes/helpers/general.php';
 require_once WCABE_PLUGIN_PATH . 'includes/helpers/products.php';
 require_once WCABE_PLUGIN_PATH . 'includes/helpers/integrations.php';
+require_once WCABE_PLUGIN_PATH . 'includes/helpers/wpml.php';
 
 class W3ExAdvancedBulkEditMain {
 
