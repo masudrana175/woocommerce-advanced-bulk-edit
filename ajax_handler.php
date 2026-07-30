@@ -5347,15 +5347,24 @@ class W3ExABulkEditAjaxHandler{
 					
 					}
 				}
-				
+				if(array_key_exists('_sale_price',$arrrow) || array_key_exists('_regular_price',$arrrow) || array_key_exists('_sale_price_dates_from',$arrrow) || array_key_exists('_sale_price_dates_to',$arrrow))
+				{
+					// Bulk-saved prices go through the WC object/postmeta APIs directly,
+					// which bypasses the wp-admin save_post flow WPML normally hooks into.
+					// Push the new price to every WPML translation of this product ourselves.
+					if (function_exists('wcabe_sync_price_to_translations')) {
+						wcabe_sync_price_to_translations($ID, $parentid > 0);
+					}
+				}
+
 				clean_post_cache($ID);
 			    wp_cache_delete( 'product-' . $ID, 'products' );
-            	
+
 				self::CallWooAction($ID,$oldpost,$arrrow);
-				
+
 			}
 		}
-		
+
 		foreach($update_vars_price as $item_id)
 		{
 			self::HandleSaleRemove($item_id);
